@@ -20,12 +20,6 @@ from SA_Score import sascorer
 target_FG_vals = [(61, 74), (66, 80), (51, 72), (54, 78)]
 delta_test_active_frac_vals = [.11, .30]
 
-#*************************************************************************************
-#***************************  This function runs the GA ******************************
-#*************************************************************************************
-from pymoo.core.problem import starmap_parallelized_eval
-from pymoo.core.problem import elementwise_eval, looped_eval
-
 from multiprocessing.pool import ThreadPool
 
 
@@ -48,6 +42,9 @@ def run_GA_old(df,
     ''' Runs the GA using descriptors + activity distribution + F + G
     This is not the form used for SIMPD
     '''
+    from pymoo.core.problem import starmap_parallelized_eval
+    from pymoo.core.problem import elementwise_eval, looped_eval
+
     if numThreads > 1:
         pool = ThreadPool(numThreads)
         runner = pool.starmap
@@ -197,6 +194,8 @@ def run_GA_SIMPD(df,
     ''' Runs the GA using descriptors + activity distribution + (G-F) + G
     This is the form used for SIMPD
     '''
+    from pymoo.core.problem import starmap_parallelized_eval
+    from pymoo.core.problem import elementwise_eval, looped_eval
 
     if numThreads > 1:
         pool = ThreadPool(numThreads)
@@ -445,7 +444,7 @@ def get_randomdist_cdf(fps1,
         ds = sorted(ds)
         pos = bisect.bisect_left(ds, distThresh)
         nbrds.append((nfps2 - pos) / nfps2)
-        nPts = len(nbrds)
+    nPts = len(nbrds)
     nbrds = np.array(nbrds)
     res = []
     for v in vals:
@@ -798,8 +797,10 @@ def population_tanimoto(pop1, pop2):
 #************************************************************************************
 #******************************* GA utilities ***************************************
 #************************************************************************************
-
-from pymoo.core.problem import ElementwiseProblem, elementwise_eval, looped_eval
+try:
+    from pymoo.core.problem import ElementwiseProblem, elementwise_eval, looped_eval
+except ImportError:
+    ElementWiseProblem = None
 
 
 class SplitProblem_NoR_TargetDescriptorDeltas(ElementwiseProblem):
