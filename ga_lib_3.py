@@ -445,7 +445,7 @@ def get_randomdist_cdf(fps1,
         ds = sorted(ds)
         pos = bisect.bisect_left(ds, distThresh)
         nbrds.append((nfps2 - pos) / nfps2)
-        nPts = len(nbrds)
+    nPts = len(nbrds)
     nbrds = np.array(nbrds)
     res = []
     for v in vals:
